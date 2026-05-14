@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Readiness Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <div>
+        <span class="eyebrow">Interview Readiness Lab</span>
+        <h1>Know how ready you really are in under 2 minutes.</h1>
+        <p>Answer a quick set of questions about your technical skills, resume, communication, and portfolio to get a personalized readiness score and improvement plan.</p>
+      </div>
+      <button id="startButton" class="primary-btn">Start assessment</button>
+    </section>
+
+    <section id="formSection" class="panel hidden">
+      <div class="panel-header">
+        <h2>Ready in 2 minutes</h2>
+        <p>Select the choice that best matches your current preparation.</p>
+      </div>
+      <form id="assessmentForm">
+        <div class="question-group">
+          <label>1. How confident are you solving coding problems under time pressure?</label>
+          <div class="radios">
+            <label><input type="radio" name="techConfidence" value="1" required /> 1 - Not confident</label>
+            <label><input type="radio" name="techConfidence" value="2" /> 2</label>
+            <label><input type="radio" name="techConfidence" value="3" /> 3</label>
+            <label><input type="radio" name="techConfidence" value="4" /> 4</label>
+            <label><input type="radio" name="techConfidence" value="5" /> 5 - Very confident</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label>2. How polished is your resume at showing impact and relevant skills?</label>
+          <div class="radios">
+            <label><input type="radio" name="resumeQuality" value="1" required /> 1 - Needs rewrite</label>
+            <label><input type="radio" name="resumeQuality" value="2" /> 2</label>
+            <label><input type="radio" name="resumeQuality" value="3" /> 3</label>
+            <label><input type="radio" name="resumeQuality" value="4" /> 4</label>
+            <label><input type="radio" name="resumeQuality" value="5" /> 5 - Ready to submit</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label>3. How often do you practice mock interviews or explain projects out loud?</label>
+          <div class="radios">
+            <label><input type="radio" name="communication" value="1" required /> 1 - Rarely</label>
+            <label><input type="radio" name="communication" value="2" /> 2</label>
+            <label><input type="radio" name="communication" value="3" /> 3</label>
+            <label><input type="radio" name="communication" value="4" /> 4</label>
+            <label><input type="radio" name="communication" value="5" /> 5 - Daily practice</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label>4. Does your portfolio include at least one live demo or source code link?</label>
+          <div class="radios">
+            <label><input type="radio" name="portfolio" value="1" required /> 1 - No portfolio yet</label>
+            <label><input type="radio" name="portfolio" value="2" /> 2</label>
+            <label><input type="radio" name="portfolio" value="3" /> 3</label>
+            <label><input type="radio" name="portfolio" value="4" /> 4</label>
+            <label><input type="radio" name="portfolio" value="5" /> 5 - Strong portfolio with demos</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label>5. How many technical interview problems do you solve per week?</label>
+          <div class="radios">
+            <label><input type="radio" name="practiceFrequency" value="1" required /> 1 - None</label>
+            <label><input type="radio" name="practiceFrequency" value="2" /> 2</label>
+            <label><input type="radio" name="practiceFrequency" value="3" /> 3</label>
+            <label><input type="radio" name="practiceFrequency" value="4" /> 4</label>
+            <label><input type="radio" name="practiceFrequency" value="5" /> 5 - 6+ problems</label>
+          </div>
+        </div>
+
+        <div class="question-group">
+          <label>6. Does your resume clearly describe results, metrics, or impact for each project?</label>
+          <div class="radios">
+            <label><input type="radio" name="resumeMetrics" value="1" required /> 1 - Not at all</label>
+            <label><input type="radio" name="resumeMetrics" value="2" /> 2</label>
+            <label><input type="radio" name="resumeMetrics" value="3" /> 3</label>
+            <label><input type="radio" name="resumeMetrics" value="4" /> 4</label>
+            <label><input type="radio" name="resumeMetrics" value="5" /> 5 - Strong metrics</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary-btn">Get my readiness score</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultSection" class="panel hidden">
+      <div class="panel-header">
+        <h2>Your Interview Readiness Score</h2>
+        <p>Objective results with personalized improvement actions.</p>
+      </div>
+      <div class="score-card">
+        <div class="score-block">
+          <span class="score-value" id="overallScore">0</span>
+          <span class="score-label" id="scoreLabel">Beginner</span>
+        </div>
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <strong>Technical</strong>
+            <span id="techScore">0</span>
+          </div>
+          <div class="breakdown-item">
+            <strong>Resume</strong>
+            <span id="resumeScore">0</span>
+          </div>
+          <div class="breakdown-item">
+            <strong>Communication</strong>
+            <span id="commScore">0</span>
+          </div>
+          <div class="breakdown-item">
+            <strong>Portfolio</strong>
+            <span id="portfolioScore">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback-grid" id="feedbackCards"></div>
+      <div class="actions">
+        <button id="restartButton" class="secondary-btn">Assess again</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
